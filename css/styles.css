@@ -18,7 +18,11 @@
   --surface:var(--blanc); --surface-terre:var(--vert);
   --dot-off:var(--beige); --dot-on:var(--cuivre); --glow:none; --sheet:var(--peche);
   --etincelle:var(--beige); --halo:rgba(181,101,43,.35);
-  --phase:var(--cuivre); --terre:var(--cuivre-fonce); --flux:var(--cuivre);
+  --phase:var(--cuivre); --terre:var(--cuivre-fonce); --flux:var(--cuivre); --circuit:var(--cuivre);
+  /* Courbes et lueurs du courant (dérivées du cuivre #B5652B et du beige) */
+  --courbe:cubic-bezier(.22,1,.36,1); --courbe-etincelle:cubic-bezier(.45,0,.55,1);
+  --halo-fort:rgba(181,101,43,.8); --halo-led:rgba(181,101,43,.6); --halo-etincelle:rgba(181,101,43,.9);
+  --onde:rgba(181,101,43,.4); --onde-fin:rgba(181,101,43,0); --reflet:rgba(245,244,220,.6);
   --titre:"Syne","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
   box-sizing:border-box;
@@ -31,7 +35,7 @@
     --surface:#262624; --surface-terre:#262624;
     --dot-off:var(--anthracite); --dot-on:var(--cuivre); --glow:0 0 10px rgba(181,101,43,.45); --sheet:#262624;
     --etincelle:var(--blanc); --halo:rgba(181,101,43,.5);
-    --phase:var(--cuivre); --terre:var(--beige); --flux:var(--cuivre);
+    --phase:var(--cuivre); --terre:var(--beige); --flux:var(--cuivre); --circuit:var(--beige);
     color-scheme:dark;
   }
 }
@@ -40,7 +44,7 @@
   --surface:#262624; --surface-terre:#262624;
   --dot-off:var(--anthracite); --dot-on:var(--cuivre); --glow:0 0 10px rgba(181,101,43,.45); --sheet:#262624;
   --etincelle:var(--blanc); --halo:rgba(181,101,43,.5);
-  --phase:var(--cuivre); --terre:var(--beige); --flux:var(--cuivre);
+  --phase:var(--cuivre); --terre:var(--beige); --flux:var(--cuivre); --circuit:var(--beige);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -57,39 +61,47 @@ body{
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
 
+/* Carte (téléphone) : composition alignée à gauche, en-tête heure et interrupteur */
 .carte{
-  height:100%;min-height:520px;max-width:460px;margin:0 auto;padding:20px 24px 18px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;
+  min-height:100%;max-width:460px;margin:0 auto;padding:16px;
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;
 }
-.centre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.heure{margin:0;font-size:13px;line-height:18px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Interrupteur */
+/* Interrupteur Lumière : bascule et LED (veilleuse en mode sombre) */
 .inter{
-  position:absolute;top:16px;right:20px;
-  width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:8px;
-  background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;
+  border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;
 }
 .bascule{
-  width:22px;height:32px;border:1.5px solid var(--ink);border-radius:6px;position:relative;
-  transition:transform .25s cubic-bezier(.3,1.4,.5,1);
-  transform:perspective(80px) rotateX(14deg);
+  width:20px;height:32px;border:1.5px solid var(--ink);border-radius:4px;position:relative;background:var(--bg);
+  transition:transform .25s var(--courbe);
 }
-.bascule::after{
-  content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;
-  border-radius:50%;background:var(--ink);transition:top .25s ease;
+.bascule-levier{
+  position:absolute;left:2px;right:2px;top:2px;height:12px;border-radius:2px;background:var(--cuivre);
+  transition:transform .35s var(--courbe),background-color .35s var(--courbe);
 }
-:root[data-theme="dark"] .bascule{transform:perspective(80px) rotateX(-14deg)}
-:root[data-theme="dark"] .bascule::after{top:19px}
+.led-inter{
+  width:8px;height:8px;border-radius:50%;background:var(--cuivre);box-shadow:0 0 8px var(--halo);
+  transition:box-shadow .25s var(--courbe),opacity .3s var(--courbe);
+}
+:root[data-theme="dark"] .bascule-levier{transform:translateY(13px);background:var(--ink)}
+:root[data-theme="dark"] .led-inter{opacity:.45;box-shadow:none}
+.inter:is(:hover,:focus-visible,:active) .bascule{transform:perspective(80px) rotateX(16deg)}
+.inter:is(:hover,:focus-visible,:active) .led-inter{box-shadow:0 0 12px var(--halo-fort)}
+.led-inter.amorce{animation:neon .7s ease-out .45s both}
 
 /* Identité */
-.logo{display:block;width:min(80vw,380px);height:auto;color:#000;transition:color .45s ease}
-.qui{margin:clamp(18px,3.5vh,34px) 0 0;width:100%;display:flex;flex-direction:column;align-items:center}
-.qui strong{display:block;margin-bottom:3px;font-family:var(--titre);font-weight:700;font-size:19px;letter-spacing:-.01em}
-.qui > span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--muted);max-width:34ch}
+.marque{margin:24px 0 0}
+.logo{display:block;width:280px;max-width:100%;height:auto;color:#000;transition:color .45s ease}
+.qui{margin:24px 0 0;display:flex;flex-direction:column}
+.qui strong{font-family:var(--titre);font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.01em}
+.qui > span{margin-top:4px;font-size:15px;line-height:22px;color:var(--muted)}
 
 /* Le tableau : schéma unifilaire */
 
-.tableau{width:min(100%,360px);margin:clamp(20px,3.8vh,34px) 0 0;text-align:left}
+.tableau{width:100%;margin:24px 0 0;text-align:left}
 .repere{display:flex;align-items:center;gap:10px;margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
 .trait-h{width:22px;height:2px;background:var(--phase);flex:none}
 .terre .trait-h{background:var(--terre)}
@@ -153,7 +165,7 @@ a{color:inherit}
 @keyframes flux-v{to{background-position:0 16px}}
 
 .partager{
-  margin-top:clamp(18px,3.5vh,30px);border:0;background:none;padding:6px 4px;color:var(--ink);
+  align-self:center;margin-top:24px;border:0;background:none;padding:6px 4px;color:var(--ink);
   font:inherit;font-size:14px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--phase);border-radius:0;padding:2px 0;cursor:pointer;
 }
 
@@ -251,9 +263,231 @@ a{color:inherit}
   .feuille{border-radius:8px;transform:translateY(24px);opacity:0;transition:transform .3s ease,opacity .3s ease}
   .voile.ouvert .feuille{transform:none;opacity:1}
 }
-@media (max-height:600px){
-  .qui > span:first-of-type{display:none}
+
+/* Repères C1 à C4 des disjoncteurs de la carte */
+.ref{position:absolute;right:8px;bottom:4px;font-size:11px;line-height:14px;font-weight:600;color:var(--terre)}
+
+/* Bas de carte : la ligne de circuit puis le SIRET (le pied de page prend le relais au delà du téléphone) */
+.carte-pied{margin-top:auto;padding-top:24px}
+.carte-pied p{margin:8px 0 0;text-align:center;font-size:11px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ligne{display:block;width:100%;height:24px;overflow:visible}
+.ligne .fil{fill:none;stroke:var(--circuit);stroke-width:2;vector-effect:non-scaling-stroke}
+.ligne circle{fill:var(--circuit)}
+.etincelle-select,.etincelle-veille{fill:none;stroke:var(--cuivre);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dashoffset:10}
+.etincelle-select{stroke-width:4;stroke-dasharray:10 200;filter:drop-shadow(0 0 4px var(--halo-etincelle))}
+.etincelle-veille{stroke-width:3;stroke-dasharray:6 200;opacity:.7}
+
+.surtitre{margin:0;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* Titres : une étincelle traverse les lettres au survol */
+.titre-courant{
+  background-image:linear-gradient(100deg,var(--ink) 0 40%,var(--cuivre) 47%,var(--beige) 50%,var(--cuivre) 53%,var(--ink) 60% 100%);
+  background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink);
+  transition:background-position .8s var(--courbe);
 }
+.titre-courant:hover{background-position:0 0}
+
+/* Diagnostic : sur téléphone, un accordéon (chaque situation déplie ses conseils juste dessous) */
+.diagnostic{max-width:460px;margin:0 auto;padding:40px 16px 0;display:flex;flex-direction:column;gap:8px}
+.diag-gauche,.situations,.conseils{display:contents}
+.diag-intro{margin-bottom:16px}
+.diag-intro h2{margin:16px 0 0;font-family:var(--titre);font-weight:700;font-size:28px;line-height:32px;letter-spacing:-.02em}
+.diag-texte{margin:16px 0 0;font-size:15px;line-height:22px;color:var(--muted);max-width:32em}
+.choix:nth-child(1){order:1}.conseil:nth-child(1){order:2}
+.choix:nth-child(2){order:3}.conseil:nth-child(2){order:4}
+.choix:nth-child(3){order:5}.conseil:nth-child(3){order:6}
+.choix:nth-child(4){order:7}.conseil:nth-child(4){order:8}
+.choix:nth-child(5){order:9}.conseil:nth-child(5){order:10}
+
+/* Situation : mini disjoncteur, intitulé, repère, LED */
+.choix{
+  display:flex;align-items:center;gap:16px;width:100%;padding:16px;text-align:left;
+  font:inherit;font-size:15px;line-height:22px;color:var(--ink);cursor:pointer;
+  background:transparent;border:1px solid var(--line);border-radius:4px;
+  transition:border-color .25s var(--courbe),background-color .25s var(--courbe);
+}
+.choix.on{background:var(--surface);border-color:var(--cuivre)}
+.mini-dj{flex:none;width:16px;height:24px;border:1.5px solid var(--ink);border-radius:4px;position:relative}
+.mini-dj span{
+  position:absolute;left:2px;right:2px;top:2px;height:9px;border-radius:2px;background:var(--ink);
+  transform:translateY(9px);transition:transform .35s var(--courbe),background-color .35s var(--courbe);
+}
+.choix.on .mini-dj span{transform:none;background:var(--cuivre)}
+.choix-nom{flex:1;font-weight:600}
+.choix-ref{font-size:13px;line-height:18px;font-weight:600;color:var(--terre)}
+.led-choix{
+  flex:none;width:8px;height:8px;border-radius:50%;background:var(--line);position:relative;
+  transition:background-color .25s var(--courbe),opacity .25s var(--courbe);
+}
+.choix.on .led-choix{background:var(--cuivre);box-shadow:0 0 8px var(--halo-led)}
+.choix:not(.on):is(:hover,:focus-visible,:active){border-color:var(--cuivre)}
+.choix:not(.on):is(:hover,:focus-visible,:active) .mini-dj span{transform:translateY(4px)}
+.choix:not(.on):is(:hover,:focus-visible,:active) .led-choix{background:var(--cuivre);opacity:.45}
+
+/* Conseils d’une situation */
+.conseil{background:var(--sheet);border-radius:8px;padding:24px 16px;margin-bottom:8px}
+.conseil[hidden]{display:none}
+.conseil-tete{display:none}
+.etiquette{margin:0 0 8px;font-weight:600}
+.conseil ol{margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:22px}
+.appelez{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 24px}
+.appelez .etiquette{margin:0}
+.appelez p + p{margin:4px 0 0;color:var(--muted)}
+.conseil-actions{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.bouton-appel{
+  position:relative;overflow:hidden;display:inline-block;padding:16px 24px;border-radius:4px;
+  background:var(--cuivre);color:var(--blanc);font-weight:700;font-size:19px;line-height:24px;text-decoration:none;
+}
+.bouton-appel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);
+  background:linear-gradient(100deg,transparent 30%,var(--reflet) 50%,transparent 70%);
+}
+.bouton-appel:is(:hover,:focus-visible,:active)::after{transform:translateX(120%);transition:transform .55s var(--courbe)}
+.lien-wa{
+  font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:4px;
+  background-image:linear-gradient(var(--cuivre),var(--cuivre)),linear-gradient(var(--line),var(--line));
+  background-position:left bottom,left bottom;background-size:0% 2px,100% 2px;background-repeat:no-repeat;
+  transition:background-size .3s var(--courbe);
+}
+.lien-wa:is(:hover,:focus-visible,:active){background-size:100% 2px,100% 2px}
+/* Survol du bouton Appeler : la LED de la situation choisie émet une petite onde */
+.diagnostic:has(.bouton-appel:is(:hover,:focus-visible)) .choix.on .led-choix::after{
+  content:"";position:absolute;inset:0;border-radius:50%;animation:onde-led .7s var(--courbe);
+}
+
+/* Sous le diagnostic : ligne de circuit (bureau et tablette) et consigne de sécurité */
+.sous-diag{max-width:460px;margin:0 auto;padding:16px 16px 0}
+.ligne-diag{display:none}
+.consigne{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+
+/* Engagements : plaque signalétique, bandeau posé sur le fond */
+.engagements{max-width:460px;margin:0 auto;padding:24px 16px 40px}
+.engagements-tete{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding-bottom:16px;border-bottom:2px solid var(--cuivre)}
+.engagements h2{margin:0;font-family:var(--titre);font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.01em}
+.plaque{margin:0;display:grid;gap:0 40px}
+.plaque > div{padding-top:24px}
+.plaque dt{font-size:11px;line-height:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--terre)}
+.plaque dd{margin:8px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
+
+/* Infos (prestations, zone, devis) : sur téléphone, titre puis description sur une ligne */
+.infos{padding:40px 16px 24px;margin-top:40px}
+.prestations strong + span::before{content:" : "}
+/* Chaque prestation est un départ du tableau : une LED cuivre à la place de la puce */
+.infos .prestations{list-style:none;padding:0}
+.prestations li{position:relative;padding-left:20px}
+.prestations li::before{
+  content:"";position:absolute;left:0;top:calc(.775em - 4px);width:8px;height:8px;border-radius:50%;
+  background:var(--cuivre);box-shadow:0 0 8px var(--halo-led);
+}
+@media (max-width:767px){
+  .pied{display:none}
+}
+
+/* Tablette et bureau : la carte devient l’en-tête (logo à gauche, heure et interrupteur à droite) */
+@media (min-width:768px){
+  .carte{display:grid;grid-template-columns:auto 1fr;align-items:center;min-height:0;max-width:none;padding:24px 40px 0}
+  .marque{grid-area:1/1;margin:0}
+  .marque .logo{width:200px}
+  .entete{grid-area:1/2;justify-self:end}
+  .qui,.tableau,.partager,.carte-pied{display:none}
+
+  .diagnostic{max-width:none;padding:40px 40px 0;display:block}
+  .diag-gauche{display:block}
+  .diag-intro{margin:0}
+  .diag-intro h2{font-size:48px;line-height:52px}
+  .situations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+  .conseils{display:block;margin-top:24px;height:560px;overflow:hidden;background:var(--sheet);border-radius:8px;padding:40px}
+  .conseil{background:none;border-radius:0;padding:0;margin:0}
+  .conseil-tete{display:block;margin-bottom:24px}
+  .conseil-ref{margin:0;font-size:13px;line-height:18px;font-weight:600;color:var(--terre)}
+  .conseil h3{margin:4px 0 0;font-family:var(--titre);font-weight:700;font-size:32px;line-height:38px;letter-spacing:-.01em}
+  .filet-charge{display:block;height:2px;margin-top:16px;background:var(--cuivre);transform-origin:left}
+
+  .sous-diag{max-width:none;padding:16px 40px 0}
+  .ligne-diag{display:block}
+  .engagements{max-width:none;padding:24px 40px 40px}
+  .plaque{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .infos{max-width:none;margin:40px 0 0;padding:40px 40px 24px;font-size:15px;line-height:1.55}
+  .infos > p{max-width:64ch}
+  .prestations{list-style:none;padding:0;columns:2;column-gap:40px;column-rule:1px solid var(--line)}
+  .prestations li{break-inside:avoid;margin:0 0 16px}
+  .prestations strong{display:block}
+  .prestations li > span{display:block}
+  .prestations li > span::first-letter{text-transform:uppercase}
+  .prestations strong + span::before{content:none}
+  .infos-bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+}
+
+/* Bureau : diagnostic sur deux colonnes, le premier écran tient dans 800 px de haut */
+@media (min-width:1024px){
+  .diagnostic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px;align-items:center;height:590px;padding-top:0}
+  .diag-gauche{grid-column:1 / 7}
+  .situations{grid-template-columns:1fr;max-width:540px}
+  .conseils{grid-column:7 / 13;margin:0;height:580px}
+  .plaque{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .prestations{columns:3}
+}
+/* Petits écrans de bureau : colonnes plus étroites, le panneau grandit pour ne rien couper */
+@media (min-width:1024px) and (max-width:1279px){
+  .diagnostic{height:670px}
+  .conseils{height:660px;padding:32px}
+}
+
+/* Courant : séquence rejouée à chaque sélection (classe .joue posée par js/main.js) */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .diagnostic.joue .choix.on .led-choix{animation:neon .7s ease-out .05s both}
+  .diagnostic.joue .conseil{animation:conseil-entre .6s var(--courbe) .55s both}
+  .diagnostic.joue .filet-charge{animation:charger .7s var(--courbe) .45s both}
+  .diagnostic.joue .bouton-appel{animation:onde-appel 1.2s var(--courbe) 1s both}
+  .sous-diag.joue .etincelle-select{animation:etincelle 1s var(--courbe-etincelle) .15s both}
+  .etincelle-veille{animation:veille 7s linear 2s infinite both}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @supports (animation-timeline:view()){
+    .engagements{animation:monter linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+/* Prestations : mise sous tension en cascade à l’arrivée à l’écran (classes posées par js/main.js),
+   onde de la LED au survol et passages de courant réguliers */
+@media (prefers-reduced-motion:no-preference){
+  .prestations.attente li{opacity:0}
+  .prestations.attente li::before{opacity:.15;box-shadow:none}
+  .prestations.allume li{animation:prest-entre .6s var(--courbe) calc(var(--i) * .09s) both}
+  .prestations.allume li::before{animation:led-prest .7s ease-out calc(var(--i) * .09s + .3s) both}
+  .prestations li:is(:hover,:focus-within)::before,.prestations li.courant::before{animation:pouls-prest .7s var(--courbe)}
+}
+@keyframes prest-entre{from{opacity:0;transform:translateY(8px)}}
+@keyframes led-prest{0%{opacity:.15;box-shadow:none}35%{opacity:1}55%{opacity:.6}100%{opacity:1}}
+@keyframes pouls-prest{from{box-shadow:0 0 0 0 var(--halo-fort)}to{box-shadow:0 0 0 8px var(--onde-fin)}}
+@keyframes neon{0%{opacity:.25}35%{opacity:1}55%{opacity:.6}100%{opacity:1}}
+@keyframes conseil-entre{from{opacity:0;transform:translateY(8px)}}
+@keyframes charger{from{transform:scaleX(0)}}
+@keyframes onde-appel{from{box-shadow:0 0 0 0 var(--onde)}to{box-shadow:0 0 0 20px var(--onde-fin)}}
+@keyframes onde-led{from{box-shadow:0 0 0 0 var(--halo-fort)}to{box-shadow:0 0 0 10px var(--onde-fin)}}
+@keyframes etincelle{from{stroke-dashoffset:10}to{stroke-dashoffset:-104}}
+@keyframes veille{0%,82%{stroke-dashoffset:10}100%{stroke-dashoffset:-104}}
+@keyframes monter{from{opacity:0;transform:translateY(16px)}}
+
+/* Changement de thème : les couleurs de toute la page se fondent (classe posée le temps du fondu) */
+.fondu-theme,.fondu-theme *,.fondu-theme *::before,.fondu-theme *::after{
+  transition:background-color .6s var(--courbe),color .6s var(--courbe),border-color .6s var(--courbe),fill .6s var(--courbe),stroke .6s var(--courbe)!important;
+}
+.fondu-theme .bascule-levier{transition:transform .35s var(--courbe),background-color .35s var(--courbe)!important}
+/* Étincelle sur le bord supérieur de la page, au clic sur l’interrupteur */
+.etincelle-haut{position:fixed;top:0;left:0;right:0;height:12px;overflow:hidden;pointer-events:none;z-index:40}
+.etincelle-haut span{
+  position:absolute;top:0;left:0;width:180px;height:2px;opacity:0;transform:translateX(-180px);
+  background:linear-gradient(90deg,transparent,var(--cuivre) 35%,var(--beige) 50%,var(--cuivre) 65%,transparent);
+  filter:drop-shadow(0 0 4px var(--halo-etincelle));
+}
+.etincelle-haut.allume span{animation:vers-gauche .9s var(--courbe-etincelle)}
+.etincelle-haut.eteint span{animation:vers-droite .9s var(--courbe-etincelle)}
+@keyframes vers-gauche{0%{opacity:1;transform:translateX(var(--depart))}85%{opacity:1}100%{opacity:0;transform:translateX(-180px)}}
+@keyframes vers-droite{0%{opacity:1;transform:translateX(-180px)}85%{opacity:1}100%{opacity:0;transform:translateX(var(--depart))}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
