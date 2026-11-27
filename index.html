@@ -39,12 +39,11 @@
   "sameAs": ["https://www.linkedin.com/in/alexandra-jardin-b7533722"]
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=2026-11-26">
+<link rel="stylesheet" href="css/styles.css?v=2026-11-27">
 </head>
 <body>
 <main class="carte">
   <div class="entete">
-    <p class="heure">Paris · <time id="heure">--:--</time></p>
     <button class="inter" id="inter" type="button" role="switch" aria-checked="true" aria-label="Lumière">
       <span class="bascule" aria-hidden="true"><span class="bascule-levier"></span></span>
       <span class="led-inter" aria-hidden="true"></span>
@@ -89,72 +88,48 @@
   <div class="diag-gauche">
     <div class="diag-intro">
       <p class="surtitre">Électricienne à Paris et dans le Grand Paris · Habilitée B2V Essai et BC</p>
-      <h2 class="titre-courant" id="diagTitre">Que se passe-t-il chez vous ?</h2>
-      <p class="diag-texte">Choisissez votre situation : vous voyez tout de suite quoi vérifier, et quand appeler Alexandra.</p>
+      <h2 class="titre-courant" id="diagTitre">Que se passe-t-il chez vous ?</h2>
+      <p class="diag-texte">Choisissez votre situation : vous voyez tout de suite ce qu’il faut vérifier, et quand appeler Alexandra.</p>
     </div>
     <div class="situations" role="radiogroup" aria-label="Votre situation">
-      <button class="choix on" type="button" role="radio" aria-checked="true" aria-controls="conseil-c1" id="choix-c1" data-compter="diagnostic-c1"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Plus de courant du tout</span><span class="choix-ref">C1</span><span class="led-choix" aria-hidden="true"></span></button>
-      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c2" id="choix-c2" data-compter="diagnostic-c2" tabindex="-1"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Un disjoncteur saute</span><span class="choix-ref">C2</span><span class="led-choix" aria-hidden="true"></span></button>
-      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c3" id="choix-c3" data-compter="diagnostic-c3" tabindex="-1"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Une prise ou une lumière ne marche plus</span><span class="choix-ref">C3</span><span class="led-choix" aria-hidden="true"></span></button>
-      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c4" id="choix-c4" data-compter="diagnostic-c4" tabindex="-1"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Je rénove ou je mets aux normes</span><span class="choix-ref">C4</span><span class="led-choix" aria-hidden="true"></span></button>
-      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c5" id="choix-c5" data-compter="diagnostic-c5" tabindex="-1"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Je veux recharger un véhicule électrique</span><span class="choix-ref">C5</span><span class="led-choix" aria-hidden="true"></span></button>
+      <button class="choix on" type="button" role="radio" aria-checked="true" aria-controls="conseil-c1" id="choix-c1" data-compter="diagnostic-panne"><span class="mini-dj" aria-hidden="true"><span></span></span><span class="choix-nom">Plus de courant ou un disjoncteur saute</span><span class="choix-ref">C1</span><span class="led-choix" aria-hidden="true"></span></button>
+      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c2" id="choix-c2" data-compter="diagnostic-prise" tabindex="-1"><svg class="mini-ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="trait" cx="12" cy="12" r="10"/><circle class="trait" cx="12" cy="12" r="6.5"/><circle class="lumineux" cx="9" cy="12.5" r="1.6"/><circle class="lumineux" cx="15" cy="12.5" r="1.6"/></svg><span class="choix-nom">Une prise ou une lumière ne marche plus</span><span class="choix-ref">C2</span><span class="led-choix" aria-hidden="true"></span></button>
+      <button class="choix" type="button" role="radio" aria-checked="false" aria-controls="conseil-c3" id="choix-c3" data-compter="diagnostic-travaux" tabindex="-1"><svg class="mini-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="lueur" d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8v2.2h7.6v-2.2A6.5 6.5 0 0 0 12 2.5z"/><path class="trait" d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8v2.2h7.6v-2.2A6.5 6.5 0 0 0 12 2.5zM9 19.5h6M10.5 22h3"/><path class="filament" d="M10 12.5l1-2.5 1 2.5 1-2.5 1 2.5"/></svg><span class="choix-nom">Je prévois des travaux</span><span class="choix-ref">C3</span><span class="led-choix" aria-hidden="true"></span></button>
     </div>
   </div>
 
   <div class="conseils" aria-live="polite">
     <article class="conseil" id="conseil-c1" aria-labelledby="titre-c1">
-      <div class="conseil-tete"><p class="conseil-ref">C1</p><h3 class="titre-courant" id="titre-c1">Plus de courant du tout</h3><span class="filet-charge" aria-hidden="true"></span></div>
+      <div class="conseil-tete"><p class="conseil-ref">C1</p><h3 class="titre-courant" id="titre-c1">Plus de courant ou un disjoncteur saute</h3><svg class="illu" viewBox="0 0 64 64" aria-hidden="true"><g class="allume"><circle class="halo" cx="32" cy="26" r="24"/><path class="verre" d="M32 8a17 17 0 0 0-10 30.8V44h20v-5.2A17 17 0 0 0 32 8z"/><path class="filament" d="M26 32l3-6 3 6 3-6 3 6"/></g><path class="trait" d="M32 8a17 17 0 0 0-10 30.8V44h20v-5.2A17 17 0 0 0 32 8zM24 50h16M27 56h10"/></svg><span class="filet-charge" aria-hidden="true"></span></div>
       <p class="etiquette">À vérifier d’abord</p>
       <ol>
-        <li>Regardez si vos voisins ont aussi perdu le courant. Si tout le quartier est coupé, c’est une panne du réseau : contactez Enedis.</li>
-        <li>Ouvrez votre tableau : le disjoncteur général est-il baissé ?</li>
-        <li>S’il est baissé, relevez-le une seule fois.</li>
+        <li>Vos voisins ont aussi perdu le courant ? C’est une panne du réseau : contactez Enedis.</li>
+        <li>Au tableau, repérez le disjoncteur baissé.</li>
+        <li>Débranchez les appareils de ce circuit, relevez le disjoncteur une seule fois, puis rebranchez un par un.</li>
       </ol>
-      <div class="appelez"><p class="etiquette">Appelez si</p><p>Le disjoncteur général redescend aussitôt, ou rien ne se rallume alors que les voisins ont du courant.</p></div>
+      <div class="appelez"><p class="etiquette">Appelez si</p><p>Le disjoncteur redescend aussitôt, saute encore quand tout est débranché, ou rien ne se rallume alors que vos voisins ont du courant.</p></div>
       <div class="conseil-actions"><a class="bouton-appel" href="tel:+33682819041" data-compter="appeler-diagnostic">Appeler le 06 82 81 90 41</a><a class="lien-wa" href="https://wa.me/33682819041" target="_blank" rel="noopener" data-compter="whatsapp-diagnostic">Envoyer une photo par WhatsApp</a></div>
     </article>
     <article class="conseil" id="conseil-c2" aria-labelledby="titre-c2" hidden>
-      <div class="conseil-tete"><p class="conseil-ref">C2</p><h3 class="titre-courant" id="titre-c2">Un disjoncteur saute</h3><span class="filet-charge" aria-hidden="true"></span></div>
-      <p class="etiquette">À vérifier d’abord</p>
-      <ol>
-        <li>Repérez quel disjoncteur saute et à quel moment.</li>
-        <li>Débranchez les appareils de ce circuit.</li>
-        <li>Réarmez le disjoncteur, puis rebranchez les appareils un par un.</li>
-      </ol>
-      <div class="appelez"><p class="etiquette">Appelez si</p><p>Il saute encore avec tout débranché, ou il saute plusieurs fois par jour.</p></div>
-      <div class="conseil-actions"><a class="bouton-appel" href="tel:+33682819041" data-compter="appeler-diagnostic">Appeler le 06 82 81 90 41</a><a class="lien-wa" href="https://wa.me/33682819041" target="_blank" rel="noopener" data-compter="whatsapp-diagnostic">Envoyer une photo par WhatsApp</a></div>
-    </article>
-    <article class="conseil" id="conseil-c3" aria-labelledby="titre-c3" hidden>
-      <div class="conseil-tete"><p class="conseil-ref">C3</p><h3 class="titre-courant" id="titre-c3">Une prise ou une lumière ne marche plus</h3><span class="filet-charge" aria-hidden="true"></span></div>
+      <div class="conseil-tete"><p class="conseil-ref">C2</p><h3 class="titre-courant" id="titre-c2">Une prise ou une lumière ne marche plus</h3><svg class="illu" viewBox="0 0 64 64" aria-hidden="true"><circle class="trait" cx="32" cy="32" r="26"/><circle class="trait" cx="32" cy="32" r="17"/><rect class="trait" x="30.5" y="18" width="3" height="5" rx="1.5"/><circle class="anneau" cx="32" cy="32" r="26" pathLength="100"/><g class="allume"><circle class="halo" cx="32" cy="32" r="17"/><circle class="trou" cx="25" cy="34" r="3.2"/><circle class="trou" cx="39" cy="34" r="3.2"/></g></svg><span class="filet-charge" aria-hidden="true"></span></div>
       <p class="etiquette">À vérifier d’abord</p>
       <ol>
         <li>Essayez un autre appareil ou une autre ampoule.</li>
         <li>Vérifiez dans le tableau le disjoncteur de cette pièce.</li>
         <li>Ne démontez rien tant que le circuit est sous tension.</li>
       </ol>
-      <div class="appelez"><p class="etiquette">Appelez si</p><p>La prise est chaude, noircie ou grésille : ne l’utilisez plus.</p></div>
+      <div class="appelez"><p class="etiquette">Appelez si</p><p>La prise chauffe, noircit ou grésille : ne l’utilisez plus.</p></div>
       <div class="conseil-actions"><a class="bouton-appel" href="tel:+33682819041" data-compter="appeler-diagnostic">Appeler le 06 82 81 90 41</a><a class="lien-wa" href="https://wa.me/33682819041" target="_blank" rel="noopener" data-compter="whatsapp-diagnostic">Envoyer une photo par WhatsApp</a></div>
     </article>
-    <article class="conseil" id="conseil-c4" aria-labelledby="titre-c4" hidden>
-      <div class="conseil-tete"><p class="conseil-ref">C4</p><h3 class="titre-courant" id="titre-c4">Je rénove ou je mets aux normes</h3><span class="filet-charge" aria-hidden="true"></span></div>
+    <article class="conseil" id="conseil-c3" aria-labelledby="titre-c3" hidden>
+      <div class="conseil-tete"><p class="conseil-ref">C3</p><h3 class="titre-courant" id="titre-c3">Je prévois des travaux</h3><svg class="illu" viewBox="0 0 64 64" aria-hidden="true"><path class="trait cable" d="M32 0v18"/><g class="allume"><path class="cone" d="M18 32h28l14 30H4z"/></g><g class="lampe"><path class="trait" d="M26 18h12l8 14H18z"/><path class="trait" d="M28.5 32a3.5 3.5 0 0 0 7 0"/></g></svg><span class="filet-charge" aria-hidden="true"></span></div>
       <p class="etiquette">À vérifier d’abord</p>
       <ol>
         <li>Prenez des photos du tableau et des pièces concernées.</li>
-        <li>Listez les prises, lumières et appareils prévus.</li>
+        <li>Listez les prises, lumières et appareils prévus. Pour une borne de recharge, notez la puissance de votre abonnement.</li>
         <li>Envoyez le tout par WhatsApp pour préparer le devis.</li>
       </ol>
-      <div class="appelez"><p class="etiquette">Appelez si</p><p>Vous voulez fixer une visite sur place avant les travaux.</p></div>
-      <div class="conseil-actions"><a class="bouton-appel" href="tel:+33682819041" data-compter="appeler-diagnostic">Appeler le 06 82 81 90 41</a><a class="lien-wa" href="https://wa.me/33682819041" target="_blank" rel="noopener" data-compter="whatsapp-diagnostic">Envoyer une photo par WhatsApp</a></div>
-    </article>
-    <article class="conseil" id="conseil-c5" aria-labelledby="titre-c5" hidden>
-      <div class="conseil-tete"><p class="conseil-ref">C5</p><h3 class="titre-courant" id="titre-c5">Je veux recharger un véhicule électrique</h3><span class="filet-charge" aria-hidden="true"></span></div>
-      <p class="etiquette">À vérifier d’abord</p>
-      <ol>
-        <li>Notez la puissance de votre abonnement, inscrite sur votre facture.</li>
-        <li>Photographiez votre tableau et l’emplacement souhaité.</li>
-        <li>Envoyez ces photos par WhatsApp.</li>
-      </ol>
-      <div class="appelez"><p class="etiquette">Appelez si</p><p>Vous préférez en parler de vive voix avant de choisir.</p></div>
+      <div class="appelez"><p class="etiquette">Appelez si</p><p>Vous préférez en parler de vive voix ou fixer une visite sur place avant les travaux.</p></div>
       <div class="conseil-actions"><a class="bouton-appel" href="tel:+33682819041" data-compter="appeler-diagnostic">Appeler le 06 82 81 90 41</a><a class="lien-wa" href="https://wa.me/33682819041" target="_blank" rel="noopener" data-compter="whatsapp-diagnostic">Envoyer une photo par WhatsApp</a></div>
     </article>
   </div>
@@ -167,7 +142,7 @@
     <path class="etincelle-veille" pathLength="100" d="M6 18H680V6H1354"/>
     <circle cx="6" cy="18" r="5"/><circle cx="1354" cy="6" r="5"/>
   </svg>
-  <p class="consigne">Odeur de brûlé, fumée ou étincelles : coupez le disjoncteur général si vous pouvez le faire sans risque. En cas de feu, appelez le 18.</p>
+  <p class="consigne">Odeur de brûlé, fumée ou étincelles : coupez le disjoncteur général si vous pouvez le faire sans risque. En cas de feu, appelez le 18.</p>
 </div>
 
 <section class="infos" aria-labelledby="infosTitre">
@@ -177,7 +152,7 @@
   <h3>Prestations</h3>
   <ul class="prestations">
     <li><strong>Dépannage électrique</strong><span>panne de courant, disjoncteur qui saute, prise ou éclairage hors service.</span></li>
-    <li><strong>Mise aux normes</strong><span>installation mise en conformité, avec attestation Consuel.</span></li>
+    <li><strong>Mise aux normes</strong><span>mise en conformité de l’installation, avec attestation Consuel.</span></li>
     <li><strong>Tableau électrique</strong><span>remplacement, création ou mise en sécurité.</span></li>
     <li><strong>Rénovation électrique</strong><span>appartement, maison ou local.</span></li>
     <li><strong>Petits travaux</strong><span>pose de prises, d’interrupteurs et de luminaires.</span></li>
@@ -194,7 +169,7 @@
     </div>
     <div>
       <h3>Demander un devis</h3>
-      <p>Appelez ou écrivez sur WhatsApp au <a href="tel:+33682819041" data-compter="appeler-infos">06 82 81 90 41</a>. Décrivez votre besoin en quelques mots : vous recevez une réponse rapidement.</p>
+      <p>Appelez ou écrivez sur WhatsApp au <a href="tel:+33682819041" data-compter="appeler-infos">06 82 81 90 41</a>. Décrivez votre besoin en quelques mots : vous recevrez une réponse rapide.</p>
     </div>
   </div>
 </section>
@@ -206,7 +181,7 @@
   </div>
   <dl class="plaque">
     <div><dt>Habilitation</dt><dd>B2V Essai et BC</dd></div>
-    <div><dt>Garantie décennale</dt><dd>ERGO France (ERGO Versicherung AG, succursale France), contrat n° 26096971083. Couverture : France métropolitaine et départements d’outre-mer</dd></div>
+    <div><dt>Garantie décennale</dt><dd>ERGO France (ERGO Versicherung AG, succursale France), contrat n° 26096971083. Couverture : France métropolitaine et départements d’outre-mer</dd></div>
     <div><dt>Zone d’intervention</dt><dd>Paris, tous arrondissements, et les communes de la Métropole du Grand Paris</dd></div>
     <div><dt>SIRET</dt><dd>944 222 595 00018</dd></div>
   </dl>
@@ -230,7 +205,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-<script src="js/main.js?v=2026-11-26" defer></script>
+<script src="js/main.js?v=2026-11-27" defer></script>
 <script data-goatcounter="https://alexandrajardin.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+" crossorigin="anonymous"></script>
 </body>
 </html>

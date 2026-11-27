@@ -73,17 +73,6 @@ function annoncer(txt){
   clearTimeout(minuteur); minuteur = setTimeout(() => toast.classList.remove("vu"), 2200);
 }
 
-/* Heure de Paris dans l’en-tête, mise à jour chaque minute */
-const heure = document.getElementById("heure");
-const formatHeure = new Intl.DateTimeFormat("fr-FR", {hour:"2-digit", minute:"2-digit", timeZone:"Europe/Paris"});
-function majHeure(){
-  const d = new Date();
-  heure.textContent = formatHeure.format(d);
-  heure.dateTime = d.toISOString();
-  setTimeout(majHeure, 60000 - (Date.now() % 60000) + 50);
-}
-majHeure();
-
 /* Courant au toucher */
 function decouper(el, mode){
   [...el.childNodes].forEach(n => {
@@ -143,7 +132,7 @@ document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]').forEach(a => {
   a.addEventListener("click", async e => {
     if (bureau.matches && a.getAttribute("href").startsWith("tel:")) {
       e.preventDefault();
-      try { await navigator.clipboard.writeText(NUMERO); annoncer("Numéro copié : " + NUMERO); }
+      try { await navigator.clipboard.writeText(NUMERO); annoncer("Numéro copié : " + NUMERO); }
       catch(err){ annoncer("Appelez le " + NUMERO); }
       return;
     }
